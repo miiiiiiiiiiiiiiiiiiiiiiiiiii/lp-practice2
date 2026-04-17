@@ -1,0 +1,496 @@
+@charset "utf-8";
+
+// ========================================
+// 変数
+// ========================================
+$font-base: "Montserrat", "Noto Sans JP", sans-serif;
+$text-color: #333333;
+$white: #ffffff;
+$blue: #6ba7eb;
+$light-blue: #e3f2fd;
+$plan-bg: #d0dfea;
+$footer-bg: #cfd8dc;
+$gray-logo: #777777;
+$gray-border: #dddddd;
+$gray-bar: #cccccc;
+$gray-sns: #8c8c8c;
+
+$inner-width: 1100px;
+$tablet: 1199px;
+$sp: 767px;
+
+// ========================================
+// mixin
+// ========================================
+@mixin mq($breakpoint) {
+  @media screen and (max-width: $breakpoint) {
+    @content;
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// ========================================
+// common
+// ========================================
+body {
+  font-family: $font-base;
+  color: $text-color;
+  background: $white;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.inner {
+  max-width: $inner-width;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 10px;
+  text-align: center;
+  line-height: 1;
+}
+
+// ========================================
+// header
+// ========================================
+.header {
+  background: $white;
+
+  &-inner {
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.logo {
+  a {
+    display: inline-block;
+    color: $gray-logo;
+  }
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+}
+
+.contact-btn {
+  display: inline-block;
+  background: #5fa0e7;
+  color: $white;
+  font-size: 12px;
+  line-height: 1;
+  padding: 12px 14px;
+  transition: color 0.3s;
+
+  &:hover {
+    color: $text-color;
+  }
+}
+
+.hamburger {
+  display: none;
+  width: 34px;
+  height: 28px;
+  border: 1px solid $gray-border;
+  background: $white;
+  padding: 5px 6px;
+  cursor: pointer;
+
+  span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: $gray-bar;
+
+    & + span {
+      margin-top: 4px;
+    }
+  }
+}
+
+// ========================================
+// keyvisual
+// ========================================
+.keyvisual {
+  background: url("../img/keyvisual/keyvisual.jpg") center center / cover no-repeat;
+  min-height: 800px;
+  @include flex-center;
+
+  &-inner {
+    text-align: center;
+  }
+}
+
+.main-title {
+  font-size: 65px;
+  font-weight: 700;
+  line-height: 1;
+  color: $blue;
+  margin-bottom: 30px;
+}
+
+.sub-title {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  color: $white;
+}
+
+// ========================================
+// work
+// ========================================
+.work {
+  background: $light-blue;
+  padding: 50px 0;
+
+  &-inner {
+    display: flex;
+    align-items: center;
+  }
+
+  &-image {
+    width: 40%;
+    text-align: center;
+
+    img {
+      max-width: 250px;
+      margin: 0 auto;
+    }
+  }
+
+  &-content {
+    width: 60%;
+
+    .section-title {
+      margin-bottom: 35px;
+    }
+  }
+
+  &-text {
+    font-size: 15px;
+    line-height: 18px;
+    word-break: break-all;
+  }
+}
+
+// ========================================
+// skills
+// ========================================
+.skills {
+  background: $white;
+  padding: 50px 0 70px;
+
+  &-inner {
+    .section-title {
+      margin-bottom: 50px;
+    }
+  }
+
+  &-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  &-item {
+    width: 300px;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+
+    &:hover {
+      opacity: 1;
+    }
+
+    &:not(:nth-child(3n)) {
+      margin-right: 100px;
+    }
+
+    &:nth-child(-n + 3) {
+      margin-bottom: 100px;
+    }
+  }
+}
+
+// ========================================
+// plan
+// ========================================
+.plan {
+  background: $plan-bg;
+  padding: 50px 0;
+
+  &-inner {
+    .section-title {
+      margin-bottom: 50px;
+    }
+  }
+
+  &-table {
+    width: 100%;
+    table-layout: fixed;
+
+    th,
+    td {
+      border: 1px solid $white;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    th {
+      width: 20%;
+      font-size: 16px;
+      line-height: 26px;
+      font-weight: 700;
+      background: $blue;
+      color: $white;
+    }
+
+    td {
+      width: 26.666%;
+      font-size: 16px;
+      line-height: 26px;
+      background: #f9f9f9;
+    }
+
+    tr:nth-child(even) td {
+      background: #e0efff;
+    }
+  }
+}
+
+// ========================================
+// sns
+// ========================================
+.sns {
+  background: $light-blue;
+  padding: 200px 0;
+
+  &-inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 185px;
+  }
+
+  &-link {
+    color: $gray-sns;
+    font-size: 40px;
+    line-height: 1;
+    overflow: hidden;
+    transition: background-color 0.5s;
+
+    &:hover {
+      background: $white;
+    }
+  }
+}
+
+// ========================================
+// footer
+// ========================================
+.footer {
+  background: $footer-bg;
+
+  &-inner {
+    height: 80px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+}
+
+.copyright {
+  font-size: 10px;
+  color: $text-color;
+}
+
+// ========================================
+// tablet
+// ========================================
+@include mq($tablet) {
+  .inner {
+    width: 97%;
+  }
+
+  .keyvisual {
+    min-height: 500px;
+  }
+
+  .work {
+    &-inner {
+      display: block;
+    }
+
+    &-image,
+    &-content {
+      width: 100%;
+    }
+
+    &-image {
+      margin-bottom: 20px;
+    }
+
+    &-text {
+      text-align: center;
+    }
+  }
+
+  .skills {
+    &-list {
+      flex-direction: column;
+      align-items: center;
+      flex-wrap: nowrap;
+    }
+
+    &-item {
+      width: 300px;
+      margin: 0;
+
+      &:not(:nth-child(3n)) {
+        margin-right: 0;
+      }
+
+      &:nth-child(-n + 3) {
+        margin-bottom: 0;
+      }
+
+      &:nth-child(4) {
+        margin-top: 80px;
+      }
+
+      & + .skills-item {
+        margin-top: 0;
+      }
+    }
+  }
+}
+
+// ========================================
+// sp
+// ========================================
+@include mq($sp) {
+  .inner {
+    width: 97%;
+  }
+
+  .header-inner {
+    height: 60px;
+  }
+
+  .contact-btn {
+    display: none;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .keyvisual {
+    min-height: 400px;
+  }
+
+  .main-title {
+    font-size: 40px;
+  }
+
+  .sub-title {
+    font-size: 30px;
+  }
+
+  .work {
+    padding: 50px 0;
+
+    &-inner {
+      display: block;
+    }
+
+    &-image,
+    &-content {
+      width: 100%;
+    }
+  }
+
+  .skills {
+    &-list {
+      flex-direction: column;
+      align-items: center;
+      flex-wrap: nowrap;
+    }
+
+    &-item {
+      width: 300px;
+      margin: 0;
+
+      &:nth-child(odd) {
+        margin-right: 0;
+      }
+
+      &:nth-child(-n + 4) {
+        margin-bottom: 0;
+      }
+
+      &:nth-child(4) {
+        margin-top: 80px;
+      }
+
+      & + .skills-item {
+        margin-top: 0;
+      }
+    }
+  }
+
+  .plan-table {
+    th {
+      font-size: 14px;
+      line-height: 22px;
+    }
+
+    td {
+      font-size: 12px;
+    }
+  }
+
+  .sns {
+    padding: 50px 0;
+
+    &-inner {
+      display: block;
+      width: 100%;
+    }
+
+    &-link {
+      display: block;
+      width: 100%;
+      text-align: center;
+
+      & + .sns-link {
+        margin-top: 50px;
+      }
+    }
+  }
+
+  .footer-inner {
+    height: 60px;
+  }
+}
