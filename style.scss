@@ -1,27 +1,26 @@
 @charset "utf-8";
 
-// ========================================
 // 変数
-// ========================================
-$font-base: "Montserrat", "Noto Sans JP", sans-serif;
 $text-color: #333333;
+$black: #000000;
 $white: #ffffff;
 $blue: #6ba7eb;
+$contact-blue: #5fa0e7;
 $light-blue: #e3f2fd;
+$table-blue: #e0efff;
 $plan-bg: #d0dfea;
 $footer-bg: #cfd8dc;
 $gray-logo: #777777;
 $gray-border: #dddddd;
 $gray-bar: #cccccc;
 $gray-sns: #8c8c8c;
+$table-gray: #f9f9f9;
 
 $inner-width: 1100px;
 $tablet: 1199px;
 $sp: 767px;
 
-// ========================================
 // mixin
-// ========================================
 @mixin mq($breakpoint) {
   @media screen and (max-width: $breakpoint) {
     @content;
@@ -34,14 +33,15 @@ $sp: 767px;
   align-items: center;
 }
 
-// ========================================
 // common
-// ========================================
 body {
-  font-family: $font-base;
   color: $text-color;
   background: $white;
   line-height: 1.6;
+}
+
+main {
+  padding-top: 80px;
 }
 
 a {
@@ -69,13 +69,19 @@ img {
   line-height: 1;
 }
 
-// ========================================
 // header
-// ========================================
 .header {
   background: $white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
 
   &-inner {
+    max-width: $inner-width;
+    width: 100%;
+    margin: 0 auto;
     height: 80px;
     display: flex;
     justify-content: space-between;
@@ -97,7 +103,7 @@ img {
 
 .contact-btn {
   display: inline-block;
-  background: #5fa0e7;
+  background: $contact-blue;
   color: $white;
   font-size: 12px;
   line-height: 1;
@@ -130,9 +136,7 @@ img {
   }
 }
 
-// ========================================
 // keyvisual
-// ========================================
 .keyvisual {
   background: url("../img/keyvisual/keyvisual.jpg") center center / cover no-repeat;
   min-height: 800px;
@@ -158,9 +162,7 @@ img {
   color: $white;
 }
 
-// ========================================
 // work
-// ========================================
 .work {
   background: $light-blue;
   padding: 50px 0;
@@ -191,13 +193,12 @@ img {
   &-text {
     font-size: 15px;
     line-height: 18px;
-    word-break: break-all;
+    word-break: break-word;
+    text-align: center;
   }
 }
 
-// ========================================
 // skills
-// ========================================
 .skills {
   background: $white;
   padding: 50px 0 70px;
@@ -212,6 +213,7 @@ img {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    gap: 100px;
   }
 
   &-item {
@@ -222,20 +224,10 @@ img {
     &:hover {
       opacity: 1;
     }
-
-    &:not(:nth-child(3n)) {
-      margin-right: 100px;
-    }
-
-    &:nth-child(-n + 3) {
-      margin-bottom: 100px;
-    }
   }
 }
 
-// ========================================
 // plan
-// ========================================
 .plan {
   background: $plan-bg;
   padding: 50px 0;
@@ -249,55 +241,83 @@ img {
   &-table {
     width: 100%;
     table-layout: fixed;
+    border-collapse: collapse;
 
     th,
     td {
-      border: 1px solid $white;
+      border-right: 2px solid $white;
+      border-bottom: 2px solid $white;
       text-align: center;
       vertical-align: middle;
+      padding: 10px 0;
+      font-size: 16px;
+      line-height: 26px;
+      color: $black;
     }
 
     th {
       width: 20%;
-      font-size: 16px;
-      line-height: 26px;
       font-weight: 700;
       background: $blue;
-      color: $white;
     }
 
     td {
       width: 26.666%;
-      font-size: 16px;
-      line-height: 26px;
-      background: #f9f9f9;
+      background: $table-gray;
     }
 
-    tr:nth-child(even) td {
-      background: #e0efff;
+    tr:first-child {
+      th,
+      td {
+        background: $blue;
+      }
+
+      td {
+        font-weight: 700;
+      }
+    }
+
+    tr:nth-child(odd):not(:first-child) {
+      th,
+      td {
+        background: $table-blue;
+      }
+    }
+
+    tr:nth-child(even) {
+      th,
+      td {
+        background: $table-gray;
+      }
+    }
+
+    tr td:last-child,
+    tr th:last-child {
+      border-right: none;
+    }
+
+    tr:last-child td,
+    tr:last-child th {
+      border-bottom: none;
     }
   }
 }
 
-// ========================================
 // sns
-// ========================================
 .sns {
   background: $light-blue;
   padding: 200px 0;
 
   &-inner {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 185px;
+    @include flex-center;
   }
 
   &-link {
+    @include flex-center;
+    padding: 25px 60px;
     color: $gray-sns;
     font-size: 40px;
     line-height: 1;
-    overflow: hidden;
     transition: background-color 0.5s;
 
     &:hover {
@@ -306,9 +326,7 @@ img {
   }
 }
 
-// ========================================
 // footer
-// ========================================
 .footer {
   background: $footer-bg;
 
@@ -325,9 +343,7 @@ img {
   color: $text-color;
 }
 
-// ========================================
 // tablet
-// ========================================
 @include mq($tablet) {
   .inner {
     width: 97%;
@@ -348,7 +364,13 @@ img {
     }
 
     &-image {
-      margin-bottom: 20px;
+      margin-bottom: 0;
+    }
+
+    &-content {
+      .section-title {
+        margin-bottom: 35px;
+      }
     }
 
     &-text {
@@ -358,38 +380,29 @@ img {
 
   .skills {
     &-list {
+      display: flex;
       flex-direction: column;
       align-items: center;
-      flex-wrap: nowrap;
+      gap: 0;
     }
 
     &-item {
       width: 300px;
       margin: 0;
 
-      &:not(:nth-child(3n)) {
-        margin-right: 0;
-      }
-
-      &:nth-child(-n + 3) {
-        margin-bottom: 0;
-      }
-
       &:nth-child(4) {
         margin-top: 80px;
-      }
-
-      & + .skills-item {
-        margin-top: 0;
       }
     }
   }
 }
 
-// ========================================
 // sp
-// ========================================
 @include mq($sp) {
+  main {
+    padding-top: 60px;
+  }
+
   .inner {
     width: 97%;
   }
@@ -429,34 +442,31 @@ img {
     &-content {
       width: 100%;
     }
+
+    &-content {
+      .section-title {
+        margin-bottom: 35px;
+      }
+    }
   }
 
   .skills {
+    &-inner {
+      .section-title {
+        margin-bottom: 50px;
+      }
+    }
+
     &-list {
+      display: flex;
       flex-direction: column;
       align-items: center;
-      flex-wrap: nowrap;
+      gap: 0;
     }
 
     &-item {
-      width: 300px;
+      width: 143px;
       margin: 0;
-
-      &:nth-child(odd) {
-        margin-right: 0;
-      }
-
-      &:nth-child(-n + 4) {
-        margin-bottom: 0;
-      }
-
-      &:nth-child(4) {
-        margin-top: 80px;
-      }
-
-      & + .skills-item {
-        margin-top: 0;
-      }
     }
   }
 
@@ -478,18 +488,18 @@ img {
       display: block;
       width: 100%;
     }
-
+    
     &-link {
       display: block;
       width: 100%;
+      padding: 20px 0;
+      color: $gray-sns;
+      font-size: 28px;
+      line-height: 1;
       text-align: center;
-
-      & + .sns-link {
-        margin-top: 50px;
-      }
     }
   }
-
+  
   .footer-inner {
     height: 60px;
   }

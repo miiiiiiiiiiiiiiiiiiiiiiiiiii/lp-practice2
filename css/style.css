@@ -1,8 +1,11 @@
 body {
-  font-family: "Montserrat", "Noto Sans JP", sans-serif;
   color: #333333;
   background: #ffffff;
   line-height: 1.6;
+}
+
+main {
+  padding-top: 80px;
 }
 
 a {
@@ -32,8 +35,16 @@ img {
 
 .header {
   background: #ffffff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
 }
 .header-inner {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
   height: 80px;
   display: flex;
   justify-content: space-between;
@@ -133,7 +144,8 @@ img {
 .work-text {
   font-size: 15px;
   line-height: 18px;
-  word-break: break-all;
+  word-break: break-word;
+  text-align: center;
 }
 
 .skills {
@@ -147,6 +159,7 @@ img {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  gap: 100px;
 }
 .skills-item {
   width: 300px;
@@ -155,12 +168,6 @@ img {
 }
 .skills-item:hover {
   opacity: 1;
-}
-.skills-item:not(:nth-child(3n)) {
-  margin-right: 100px;
-}
-.skills-item:nth-child(-n+3) {
-  margin-bottom: 100px;
 }
 
 .plan {
@@ -173,29 +180,50 @@ img {
 .plan-table {
   width: 100%;
   table-layout: fixed;
+  border-collapse: collapse;
 }
 .plan-table th,
 .plan-table td {
-  border: 1px solid #ffffff;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
   text-align: center;
   vertical-align: middle;
+  padding: 10px 0;
+  font-size: 16px;
+  line-height: 26px;
+  color: #000000;
 }
 .plan-table th {
   width: 20%;
-  font-size: 16px;
-  line-height: 26px;
   font-weight: 700;
   background: #6ba7eb;
-  color: #ffffff;
 }
 .plan-table td {
   width: 26.666%;
-  font-size: 16px;
-  line-height: 26px;
   background: #f9f9f9;
 }
-.plan-table tr:nth-child(even) td {
+.plan-table tr:first-child th,
+.plan-table tr:first-child td {
+  background: #6ba7eb;
+}
+.plan-table tr:first-child td {
+  font-weight: 700;
+}
+.plan-table tr:nth-child(odd):not(:first-child) th,
+.plan-table tr:nth-child(odd):not(:first-child) td {
   background: #e0efff;
+}
+.plan-table tr:nth-child(even) th,
+.plan-table tr:nth-child(even) td {
+  background: #f9f9f9;
+}
+.plan-table tr td:last-child,
+.plan-table tr th:last-child {
+  border-right: none;
+}
+.plan-table tr:last-child td,
+.plan-table tr:last-child th {
+  border-bottom: none;
 }
 
 .sns {
@@ -206,13 +234,15 @@ img {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 185px;
 }
 .sns-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 60px;
   color: #8c8c8c;
   font-size: 40px;
   line-height: 1;
-  overflow: hidden;
   transition: background-color 0.5s;
 }
 .sns-link:hover {
@@ -248,34 +278,32 @@ img {
     width: 100%;
   }
   .work-image {
-    margin-bottom: 20px;
+    margin-bottom: 0;
+  }
+  .work-content .section-title {
+    margin-bottom: 35px;
   }
   .work-text {
     text-align: center;
   }
   .skills-list {
+    display: flex;
     flex-direction: column;
     align-items: center;
-    flex-wrap: nowrap;
+    gap: 0;
   }
   .skills-item {
     width: 300px;
     margin: 0;
   }
-  .skills-item:not(:nth-child(3n)) {
-    margin-right: 0;
-  }
-  .skills-item:nth-child(-n+3) {
-    margin-bottom: 0;
-  }
   .skills-item:nth-child(4) {
     margin-top: 80px;
   }
-  .skills-item + .skills-item {
-    margin-top: 0;
-  }
 }
 @media screen and (max-width: 767px) {
+  main {
+    padding-top: 60px;
+  }
   .inner {
     width: 97%;
   }
@@ -306,26 +334,21 @@ img {
   .work-image, .work-content {
     width: 100%;
   }
+  .work-content .section-title {
+    margin-bottom: 35px;
+  }
+  .skills-inner .section-title {
+    margin-bottom: 50px;
+  }
   .skills-list {
+    display: flex;
     flex-direction: column;
     align-items: center;
-    flex-wrap: nowrap;
+    gap: 0;
   }
   .skills-item {
-    width: 300px;
+    width: 143px;
     margin: 0;
-  }
-  .skills-item:nth-child(odd) {
-    margin-right: 0;
-  }
-  .skills-item:nth-child(-n+4) {
-    margin-bottom: 0;
-  }
-  .skills-item:nth-child(4) {
-    margin-top: 80px;
-  }
-  .skills-item + .skills-item {
-    margin-top: 0;
   }
   .plan-table th {
     font-size: 14px;
@@ -344,10 +367,11 @@ img {
   .sns-link {
     display: block;
     width: 100%;
+    padding: 20px 0;
+    color: #8c8c8c;
+    font-size: 28px;
+    line-height: 1;
     text-align: center;
-  }
-  .sns-link + .sns-link {
-    margin-top: 50px;
   }
   .footer-inner {
     height: 60px;
