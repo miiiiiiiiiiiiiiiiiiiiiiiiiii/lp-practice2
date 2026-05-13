@@ -164,7 +164,7 @@ img {
 
 // work
 .work {
-  background: $light-blue;
+  background-color: $light-blue;
   padding: 50px 0;
 
   &-inner {
@@ -179,6 +179,7 @@ img {
     img {
       max-width: 250px;
       margin: 0 auto;
+      display: block;
     }
   }
 
@@ -193,7 +194,7 @@ img {
   &-text {
     font-size: 15px;
     line-height: 18px;
-    word-break: break-word;
+    word-break: break-all;
     text-align: center;
   }
 }
@@ -213,11 +214,12 @@ img {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 100px;
+    gap: 100px 100px;
   }
 
   &-item {
-    width: 300px;
+    width: calc((100% - 100px) / 3);
+    max-width: 300px;
     opacity: 0.7;
     transition: opacity 0.3s;
 
@@ -381,18 +383,15 @@ img {
   .skills {
     &-list {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 50px 30px;
     }
 
     &-item {
-      width: 300px;
+      width: calc((100% - 30px) / 2);
+      max-width: 300px;
       margin: 0;
-
-      &:nth-child(4) {
-        margin-top: 80px;
-      }
     }
   }
 }
@@ -459,13 +458,14 @@ img {
 
     &-list {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px 20px;
     }
 
     &-item {
-      width: 143px;
+      width: calc((100% - 20px) / 2);
+      max-width: 180px;
       margin: 0;
     }
   }
