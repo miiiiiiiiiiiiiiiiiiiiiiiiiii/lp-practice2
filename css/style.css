@@ -159,11 +159,11 @@ img {
 .skills-list {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 100px 100px;
 }
 .skills-item {
-  width: calc((100% - 100px) / 3);
+  width: calc((100% - 200px) / 3);
   max-width: 300px;
   opacity: 0.7;
   transition: opacity 0.3s;
@@ -290,14 +290,16 @@ img {
   }
   .skills-list {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 50px 30px;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
   }
   .skills-item {
-    width: calc((100% - 30px) / 2);
-    max-width: 300px;
+    width: 300px;
     margin: 0;
+  }
+  .skills-item:nth-child(4) {
+    margin-top: 80px;
   }
 }
 @media screen and (max-width: 767px) {
@@ -338,18 +340,21 @@ img {
     margin-bottom: 35px;
   }
   .skills-inner .section-title {
-    margin-bottom: 50px;
+    margin-bottom: 30px;
   }
   .skills-list {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 30px 20px;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
   }
   .skills-item {
-    width: calc((100% - 20px) / 2);
-    max-width: 180px;
+    width: 143px;
+    max-width: 143px;
     margin: 0;
+  }
+  .skills-item:nth-child(4) {
+    margin-top: 40px;
   }
   .plan-table th {
     font-size: 14px;
