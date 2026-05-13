@@ -339,9 +339,6 @@ img {
   .work-content .section-title {
     margin-bottom: 35px;
   }
-  .skills-inner .section-title {
-    margin-bottom: 30px;
-  }
   .skills-list {
     display: flex;
     flex-direction: column;
@@ -353,8 +350,8 @@ img {
     max-width: 143px;
     margin: 0;
   }
-  .skills-item:nth-child(4) {
-    margin-top: 40px;
+  .skills-inner .section-title {
+    margin-bottom: 50px;
   }
   .plan-table th {
     font-size: 14px;
@@ -373,11 +370,14 @@ img {
   .sns-link {
     display: block;
     width: 100%;
-    padding: 20px 0;
+    padding: 0;
     color: #8c8c8c;
     font-size: 28px;
     line-height: 1;
     text-align: center;
+  }
+  .sns-link + .sns-link {
+    margin-top: 50px;
   }
   .footer-inner {
     height: 60px;

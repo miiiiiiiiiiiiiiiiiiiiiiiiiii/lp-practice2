@@ -453,12 +453,6 @@ img {
   }
 
   .skills {
-    &-inner {
-      .section-title {
-        margin-bottom: 30px;
-      }
-    }
-    
     &-list {
       display: flex;
       flex-direction: column;
@@ -472,9 +466,12 @@ img {
       margin: 0;
     }
 
-    &-item:nth-child(4) {
-      margin-top: 40px;
+    &-inner {
+      .section-title {
+        margin-bottom: 50px;
+      }
     }
+    
   }
 
   .plan-table {
@@ -495,18 +492,22 @@ img {
       display: block;
       width: 100%;
     }
-    
+
     &-link {
       display: block;
       width: 100%;
-      padding: 20px 0;
+      padding: 0;
       color: $gray-sns;
       font-size: 28px;
       line-height: 1;
       text-align: center;
     }
+
+    &-link + &-link {
+      margin-top: 50px;
+    }
   }
-  
+
   .footer-inner {
     height: 60px;
   }
