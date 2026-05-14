@@ -352,10 +352,12 @@ img {
   }
 
   .keyvisual {
-    min-height: 630px;
+    min-height: 740px;
   }
 
   .work {
+    padding-bottom: 30px;
+    
     &-inner {
       display: block;
     }
@@ -402,7 +404,7 @@ img {
 // sp
 @include mq($sp) {
   main {
-    padding-top: 60px;
+    padding-top: 70px;
   }
 
   .inner {
@@ -410,7 +412,7 @@ img {
   }
 
   .header-inner {
-    height: 60px;
+    height: 70px;
     padding: 5px;
   }
 
@@ -423,7 +425,7 @@ img {
   }
 
   .keyvisual {
-    min-height: 500px;  
+    min-height: 570px;  
   }
 
   .main-title {
