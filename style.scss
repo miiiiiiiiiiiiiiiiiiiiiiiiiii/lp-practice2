@@ -345,8 +345,18 @@ img {
   letter-spacing: 0.5px;
 }
 
+
 // tablet
 @include mq($tablet) {
+  main {
+    padding-top: 70px;
+  }
+
+  .header-inner {
+    height: 70px;
+    padding: 0 5px;
+  }
+
   .inner {
     width: 97%;
   }
@@ -354,9 +364,9 @@ img {
   .keyvisual {
     min-height: 740px;
   }
-
+  
   .work {
-    padding-bottom: 30px;
+    padding: 50px 0 30px;
     
     &-inner {
       display: block;
@@ -368,7 +378,7 @@ img {
     }
 
     &-image {
-      margin-bottom: 0;
+      margin-bottom: 20px;
     }
 
     &-content {
@@ -414,7 +424,6 @@ img {
   .header-inner {
     height: 70px;
     padding: 0 5px;
-    box-sizing: border-box;
   }
 
   .contact-btn {
@@ -436,10 +445,10 @@ img {
   .sub-title {
     font-size: 30px;
   }
-
+  
   .work {
     padding: 50px 0;
-
+    
     &-inner {
       display: block;
     }
@@ -447,6 +456,10 @@ img {
     &-image,
     &-content {
       width: 100%;
+    }
+
+    &-image {
+      margin-bottom: 20px;
     }
 
     &-content {
@@ -508,7 +521,6 @@ img {
       font-size: 36px;
       line-height: 1;
       text-align: center;
-      box-sizing: border-box;
     }
 
     &-link + &-link {
