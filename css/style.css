@@ -315,7 +315,8 @@ img {
   }
   .header-inner {
     height: 70px;
-    padding: 5px;
+    padding: 0 5px;
+    box-sizing: border-box;
   }
   .contact-btn {
     display: none;
