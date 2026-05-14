@@ -139,7 +139,7 @@ img {
 // keyvisual
 .keyvisual {
   background: url("../img/keyvisual/keyvisual.jpg") center center / cover no-repeat;
-  min-height: 800px;
+  min-height: 900px;
   @include flex-center;
 
   &-inner {
@@ -165,11 +165,11 @@ img {
 // work
 .work {
   background-color: $light-blue;
-  padding: 50px 0;
+  padding: 50px 0 0;
 
   &-inner {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
   }
 
   &-image {
@@ -185,7 +185,8 @@ img {
 
   &-content {
     width: 60%;
-
+    margin-bottom: 40px;
+    
     .section-title {
       margin-bottom: 35px;
     }
@@ -328,21 +329,20 @@ img {
   }
 }
 
-// footer
 .footer {
   background: $footer-bg;
 
   &-inner {
-    height: 80px;
     display: flex;
     justify-content: flex-end;
-    align-items: center;
+    align-items: flex-start;
+    padding: 20px 0 25px 0;
   }
 }
 
 .copyright {
   font-size: 10px;
-  color: $text-color;
+  letter-spacing: 0.5px;
 }
 
 // tablet
@@ -352,7 +352,7 @@ img {
   }
 
   .keyvisual {
-    min-height: 500px;
+    min-height: 630px;
   }
 
   .work {
@@ -392,8 +392,8 @@ img {
       width: 300px;
       margin: 0;
     }
-
-    &-item:nth-child(4) {
+    
+    &-item:nth-child(3n + 1):not(:first-child) {
       margin-top: 80px;
     }
   }
@@ -411,6 +411,7 @@ img {
 
   .header-inner {
     height: 60px;
+    padding: 5px;
   }
 
   .contact-btn {
@@ -422,7 +423,7 @@ img {
   }
 
   .keyvisual {
-    min-height: 400px;
+    min-height: 500px;  
   }
 
   .main-title {
@@ -461,9 +462,13 @@ img {
     }
 
     &-item {
-      width: 143px;
-      max-width: 143px;
+      width: 300px;
+      max-width: 300px;
       margin: 0;
+    }
+
+    &-item:nth-child(3n + 1):not(:first-child) {
+      margin-top: 70px;
     }
 
     &-inner {
@@ -471,7 +476,6 @@ img {
         margin-bottom: 50px;
       }
     }
-    
   }
 
   .plan-table {
@@ -486,7 +490,7 @@ img {
   }
 
   .sns {
-    padding: 50px 0;
+    padding: 100px 15px;
 
     &-inner {
       display: block;
@@ -496,15 +500,16 @@ img {
     &-link {
       display: block;
       width: 100%;
-      padding: 0;
+      padding: 50px 0;
       color: $gray-sns;
-      font-size: 28px;
+      font-size: 36px;
       line-height: 1;
       text-align: center;
+      box-sizing: border-box;
     }
 
     &-link + &-link {
-      margin-top: 50px;
+      margin-top: 0;
     }
   }
 
